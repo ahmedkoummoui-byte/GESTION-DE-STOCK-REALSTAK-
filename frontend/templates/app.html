@@ -1,0 +1,288 @@
+<template data-template="icon">
+  <svg class="{{className}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg#{{name}}"></use></svg>
+</template>
+<template data-template="brand">
+  <button class="brand brand-link" type="button" data-action="home" aria-label="Accueil Realstak°" title="Accueil Realstak°"><img class="brand-mark-image" src="assets/realstak-logo.png" alt=""><span class="brand-name"><span class="brand-name-real">Real</span><span class="brand-name-rest">stak°</span></span></button>
+</template>
+<template data-template="toast">
+  <div class="toast">{{message}}</div>
+</template>
+<template data-template="connection-loading">
+  <main class="entry-page"><section class="signin-box"><h1>Connexion à Realstak°…</h1><p>Chargement sécurisé des données.</p></section></main>
+</template>
+<template data-template="connection-error">
+  <main class="entry-page"><section class="signin-box"><h1>La base de données est inaccessible</h1><p>{{error}}</p><button class="primary-button" data-action="retry">Réessayer</button></section></main>
+</template>
+<template data-template="nav-item">
+  <button class="nav-link {{active}}" data-page="{{page}}">{{{icon}}}<span>{{label}}</span>{{{badge}}}</button>
+</template>
+<template data-template="shell">
+  <div class="app-shell">
+    <aside class="sidebar {{menuClass}}" aria-label="Navigation principale">
+      {{{brand}}}
+      <div class="nav-caption">Espace de travail</div>
+      <nav class="nav-list">{{{navigation}}}</nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Un stock maîtrisé</strong><p>Suivez les niveaux et chaque mouvement de vos services au même endroit.</p></div>
+        <div class="sidebar-user">
+          <div class="avatar">{{avatar}}</div>
+          <div class="user-mini"><strong>{{userName}}</strong><span>{{userRole}}</span></div>
+          <button class="icon-button" data-action="logout" aria-label="Se déconnecter" title="Se déconnecter">{{{logoutIcon}}}</button>
+        </div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" data-action="toggle-menu" aria-label="Ouvrir le menu">{{{menuIcon}}}</button>
+          <div class="breadcrumbs">Realstak° <span aria-hidden="true">/</span> <strong>{{pageLabel}}</strong></div>
+        </div>
+        <div class="top-actions">
+          <div class="today">{{today}}</div>
+          <button class="top-profile" data-page="profile" aria-label="Ouvrir mon profil"><div class="avatar">{{avatar}}</div><span>{{firstName}}</span></button>
+        </div>
+      </header>
+      <div class="content">{{{content}}}</div>
+    </main>
+    {{{modal}}}
+  </div>
+</template>
+<template data-template="product-cell">
+  <div class="product-cell"><div class="product-symbol">{{{icon}}}</div><div><strong>{{name}}</strong><small>{{code}} · {{category}}</small></div></div>
+</template>
+<template data-template="stat-card">
+  <article class="stat-card"><div class="stat-top"><span>{{label}}</span><span class="stat-icon {{variant}}">{{{icon}}}</span></div><div class="stat-value">{{value}}<span class="stat-note">{{note}}</span></div></article>
+</template>
+<template data-template="movement-row">
+  <tr><td><span class="code-text">{{operationId}}</span>{{{cancellationStatus}}}</td><td>{{{product}}}</td><td><span class="movement-tag {{typeClass}}">{{type}}</span></td><td class="{{quantityClass}}">{{quantity}}</td><td>{{service}}</td><td>{{user}}</td><td class="history-observation">{{reason}}</td><td>{{date}}</td><td>{{{actions}}}</td></tr>
+</template>
+<template data-template="dashboard-movement-row">
+  <tr><td><span class="code-text">{{operationId}}</span></td><td>{{{product}}}</td><td><span class="movement-tag {{typeClass}}">{{type}}</span></td><td class="{{quantityClass}}">{{quantity}}</td><td>{{service}}</td><td>{{user}}</td><td>{{date}}</td></tr>
+</template>
+<template data-template="dashboard">
+  <section class="page-heading"><div><p class="eyebrow">Votre espace de stock</p><h1>Vue d’ensemble</h1><p class="page-subtitle">Voici l’état de votre inventaire aujourd’hui.</p></div>
+    <button class="primary-button" data-action="new-movement">{{{addIcon}}} Enregistrer une opération</button>
+  </section>
+  <section class="stats-grid" aria-label="Indicateurs de stock">{{{stats}}}</section>
+  <section class="dashboard-grid">
+    <article class="panel"><div class="panel-header"><div><h2 class="panel-title">Références par catégorie</h2><p class="panel-subtitle">Nombre de produits suivis</p></div><button class="text-button" data-page="products">Voir le catalogue →</button></div>
+      <div class="panel-body"><div class="stock-bars">{{{categoryRows}}}</div></div>
+    </article>
+    <article class="panel"><div class="panel-header"><div><h2 class="panel-title">À réapprovisionner</h2><p class="panel-subtitle">Produits sous le seuil minimum</p></div><span class="status {{lowStockClass}}">{{lowStockCount}} alerte{{lowStockPlural}}</span></div>
+      <div class="panel-body"><div class="low-list">{{{lowStockItems}}}</div></div>
+    </article>
+  </section>
+  <section class="table-panel"><div class="panel-header"><div><h2 class="panel-title">Dernières opérations</h2><p class="panel-subtitle">Activité récente sur votre stock</p></div><button class="text-button" data-page="movements">Tout l’historique →</button></div>
+    <div class="table-wrap"><table><thead><tr><th>N° opération</th><th>Produit</th><th>Type</th><th>Quantité</th><th>Service</th><th>Effectué par</th><th>Date et heure</th></tr></thead><tbody><!--{{{latestMovements}}}--></tbody></table></div>
+  </section>
+</template>
+<template data-template="category-row">
+  <div><div class="stock-row-head"><span>{{name}}</span><span>{{count}} référence{{plural}}</span></div><div class="bar-track"><div class="bar-fill" style="width:{{width}}%"></div></div></div>
+</template>
+<template data-template="low-stock-item">
+  <div class="low-item"><div class="product-symbol">{{{icon}}}</div><div class="low-copy"><strong>{{name}}</strong><span>Seuil : {{minimum}} {{unit}}</span></div><span class="low-qty">{{quantity}} {{unit}}</span></div>
+</template>
+<template data-template="empty-state">
+  <div class="empty-state">{{message}}</div>
+</template>
+<template data-template="empty-table-row">
+  <tr><td class="empty-state" colspan="{{colspan}}">{{message}}</td></tr>
+</template>
+<template data-template="product-option">
+  <option value="{{id}}" data-decimals="{{decimals}}" {{selected}}>{{label}}</option>
+</template>
+<template data-template="category-option">
+  <option {{selected}}>{{name}}</option>
+</template>
+<template data-template="products-admin-action">
+  <button class="primary-button" data-action="new-product">{{{addIcon}}} Ajouter un produit</button>
+</template>
+<template data-template="products-notice">
+  <div class="notice">{{{shieldIcon}}} Votre accès permet de consulter le catalogue et d’enregistrer les consommations de votre service.</div>
+</template>
+<template data-template="product-row">
+  <tr><td>{{{product}}}</td><td>{{location}}</td><td><strong>{{quantity}}</strong> {{unit}}</td><td>{{minimum}} {{unit}}</td><td>{{createdAt}}</td><td><span class="status {{status}}">{{statusLabel}}</span></td><td><button class="text-button" data-action="product-movement" data-id="{{id}}">Nouvelle opération</button>{{{archiveAction}}}</td></tr>
+</template>
+<template data-template="archive-product-action">
+  <button class="text-button destructive-button" type="button" data-action="archive-product" data-id="{{id}}" title="{{title}}" {{disabled}}>Annuler le lancement</button>
+</template>
+<template data-template="products">
+  <section class="page-heading"><div><p class="eyebrow">Catalogue</p><h1>Produits</h1><p class="page-subtitle">Consultez les quantités, les dates de création et les seuils de réapprovisionnement.</p></div>{{{adminAction}}}</section>
+  {{{notice}}}
+  <section class="table-panel"><div class="toolbar-row"><span class="table-count">{{count}} produit{{plural}}</span><div class="table-tools"><label class="search-box">{{{searchIcon}}}<input type="search" data-search="products" placeholder="Rechercher un produit…" value="{{search}}" aria-label="Rechercher un produit"></label><select class="filter-select" data-filter="category" aria-label="Filtrer par catégorie">{{{categories}}}</select></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Produit</th><th>Emplacement</th><th>Quantité disponible</th><th>Seuil minimum</th><th>Créé le</th><th>État</th><th>Action</th></tr></thead><tbody><!--{{{rows}}}--></tbody></table></div>
+  </section>
+</template>
+<template data-template="movements">
+  <section class="page-heading"><div><p class="eyebrow">Journal de stock</p><h1>Mouvements</h1><p class="page-subtitle">Chaque entrée et sortie est enregistrée avec sa date, son service et son responsable.</p></div><div class="table-tools"><button class="secondary-button" data-action="export">{{{downloadIcon}}} Exporter CSV</button><button class="primary-button" data-action="new-movement">{{{addIcon}}} Nouvelle opération</button></div></section>
+  <section class="table-panel"><div class="toolbar-row"><span class="table-count">{{count}} opération{{plural}} · Historique conservé</span><div class="table-tools"><label class="search-box">{{{searchIcon}}}<input type="search" data-search="movements" placeholder="N° opération, produit, service, observation…" value="{{search}}" aria-label="Rechercher dans les opérations"></label></div></div>
+    <div class="table-wrap"><table><thead><tr><th>N° opération</th><th>Produit</th><th>Type</th><th>Quantité</th><th>Service</th><th>Effectué par</th><th>Observation</th><th>Date et heure</th><th>Action</th></tr></thead><tbody><!--{{{rows}}}--></tbody></table></div>
+  </section>
+</template>
+<template data-template="users">
+  <section class="page-heading"><div><p class="eyebrow">Accès et équipes</p><h1>Utilisateurs</h1><p class="page-subtitle">Comptes et autorisations gérés par le serveur.</p></div><button class="primary-button" data-action="new-user">{{{addIcon}}} Créer un compte</button></section>
+  <div class="notice">{{{shieldIcon}}} Deux profils fixes sont disponibles. Chaque compte utilisateur est affecté à son service ; le mot de passe est stocké sous forme hachée.</div>
+  <section class="table-panel"><div class="toolbar-row"><strong class="panel-title">Comptes</strong><span class="table-count">{{count}} utilisateurs</span></div><div class="table-wrap"><table><thead><tr><th>Utilisateur</th><th>Service</th><th>Adresse e-mail</th><th>Profil</th><th>Autorisations principales</th></tr></thead><tbody><!--{{{rows}}}--></tbody></table></div></section>
+</template>
+<template data-template="user-row">
+  <tr><td><div class="product-cell"><div class="avatar">{{initials}}</div><div><strong>{{name}}</strong><small>{{status}}</small></div></div></td><td>{{service}}</td><td>{{email}}</td><td><span class="role-pill">{{role}}</span></td><td>{{permissions}}</td></tr>
+</template>
+<template data-template="profile">
+  <section class="page-heading"><div><p class="eyebrow">Compte personnel</p><h1>Mon profil</h1><p class="page-subtitle">Informations de votre compte et privilèges associés.</p></div><button class="secondary-button" data-action="logout">{{{logoutIcon}}} Se déconnecter</button></section>
+  <div class="notice">{{{shieldIcon}}} Votre session est sécurisée par le serveur. Les autorisations sont vérifiées avant chaque opération.</div>
+  <section class="profile-grid">
+    <article class="panel profile-card"><div class="profile-identity"><div class="avatar">{{initials}}</div><div><h2>{{name}}</h2><p>{{role}}</p></div></div><dl class="detail-list"><div class="detail-row"><dt>Adresse e-mail</dt><dd>{{email}}</dd></div><div class="detail-row"><dt>Service</dt><dd>{{service}}</dd></div><div class="detail-row"><dt>Identifiant</dt><dd>{{id}}</dd></div></dl></article>
+    <article class="panel profile-card"><h2 class="panel-title">Privilèges de ce profil</h2><ul class="permission-list">{{{permissions}}}</ul></article>
+  </section>
+</template>
+<template data-template="permission">
+  <li>{{{icon}}}{{label}}</li>
+</template>
+<template data-template="visualization">
+  <section class="page-heading"><div><p class="eyebrow">FLOW FIELDS · BACKGROUND</p><h1>Flux du stock</h1><p class="page-subtitle">Un champ de flux génératif animé en arrière-plan de l’application.</p></div><span class="role-pill">{{available}} produits en stock · SEED <span id="visualization-seed">{{seed}}</span></span></section>
+  <section class="artwork-layout">
+    <aside class="panel art-controls">
+      <div class="panel-header"><div><h2 class="panel-title">Paramètres du background</h2><p class="panel-subtitle">{{productCount}} références influencent le champ. La même graine reproduit le même motif.</p></div><span class="art-live"><i></i> Flow field actif</span></div>
+      <div class="art-controls-body">
+        <div class="art-control-section"><div class="art-section-label">Graine aléatoire</div><div class="seed-display"><span id="art-seed-large">{{seed}}</span><button class="text-button" data-art-action="random-seed">Nouvelle graine</button></div>
+          <div class="seed-buttons"><button class="secondary-button" data-art-action="previous-seed">← Précédente</button><button class="secondary-button" data-art-action="next-seed">Suivante →</button></div>
+          <div class="seed-jump"><label class="sr-only" for="art-seed-input">Aller à la graine</label><input id="art-seed-input" type="number" min="1" max="2147483647" value="{{seed}}" aria-label="Numéro de graine"><button class="secondary-button" data-art-action="go-seed">Aller</button></div>
+        </div>
+        <div class="art-control-section"><div class="art-section-label">Paramètres du champ</div>
+          <label class="range-control"><span>Particules <strong id="art-particles-value">{{particles}}</strong></span><input type="range" min="80" max="520" step="20" value="{{particles}}" data-art-param="particles"></label>
+          <label class="range-control"><span>Vitesse <strong id="art-speed-value">{{speedLabel}}</strong></span><input type="range" min="0.4" max="2.4" step="0.1" value="{{speed}}" data-art-param="speed"></label>
+          <label class="range-control"><span>Échelle du flux <strong id="art-scale-value">{{scale}}</strong></span><input type="range" min="50" max="180" step="10" value="{{scale}}" data-art-param="scale"></label>
+        </div>
+        <div class="art-control-section"><div class="art-section-label">Couleur et direction</div>
+          <label class="color-control" for="art-color">Couleur personnalisée<input id="art-color" type="color" value="{{color}}" data-art-param="color"></label>
+          <div class="palette-buttons" aria-label="Palettes de couleur">{{{palettes}}}</div>
+          <button type="button" class="secondary-button direction-button" data-art-action="toggle-direction" aria-pressed="{{directionPressed}}">Inverser le sens <strong id="art-direction-label">{{directionLabel}}</strong></button>
+        </div>
+        <div class="art-actions"><button class="primary-button" data-art-action="regenerate">{{{arrowsIcon}}} Régénérer</button><button class="secondary-button" data-art-action="reset">Réinitialiser</button><button class="secondary-button export-art" data-art-action="download">{{{downloadIcon}}} Télécharger en PNG</button></div>
+        <p class="art-note">Déplacez le pointeur sur l’application : les lignes se courbent autour, comme l’eau autour d’un doigt. Les stocks bas restent signalés en ambre.</p>
+      </div>
+    </aside>
+  </section>
+</template>
+<template data-template="palette">
+  <button type="button" class="palette-button {{selected}}" data-art-action="set-color" data-color="{{color}}" aria-label="Palette {{name}}" aria-pressed="{{pressed}}" title="{{name}}"><span style="--swatch:{{color}}"></span>{{name}}</button>
+</template>
+<template data-template="operation-line">
+  <article class="operation-line"><div class="operation-line-heading"><strong>Produit</strong><button class="text-button" type="button" data-action="remove-operation-line" aria-label="Retirer ce produit">Retirer</button></div><div class="form-grid"><div class="field full"><label>Produit *</label><select name="productId" required><option value="">Sélectionner un produit</option>{{{options}}}</select></div><div class="field"><label>Quantité *</label><input name="quantity" type="number" min="0.001" step="1" required></div><div class="field"><span class="field-error">Les décimales dépendent de l’unité choisie.</span></div></div></article>
+</template>
+<template data-template="modal-shell">
+  <div class="modal-backdrop" data-action="backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><h2 id="modal-title">{{title}}</h2><p>{{description}}</p></div><button class="modal-close" data-action="close-modal" aria-label="Fermer">×</button></div>{{{body}}}</section></div>
+</template>
+<template data-template="product-modal-body">
+  <form id="product-form"><div class="form-grid">
+    <div class="field"><label for="product-code">Référence *</label><input id="product-code" name="code" placeholder="Ex. LIQ-003" required maxlength="50"></div>
+    <div class="field"><label for="product-name">Nom du produit *</label><input id="product-name" name="name" placeholder="Nom du produit" required maxlength="160"></div>
+    <div class="field"><label for="product-category">Catégorie *</label><input id="product-category" name="category" list="category-options" placeholder="Liquides, Équipement…" required maxlength="100"><datalist id="category-options">{{{categories}}}</datalist></div>
+    <div class="field"><label for="product-unit">Unité de mesure *</label><div class="field-inline"><select id="product-unit" name="unitId" required>{{{units}}}</select><button class="secondary-button" type="button" data-action="toggle-unit-form" aria-label="Ajouter une unité">+</button></div></div>
+    <div class="field"><label for="product-quantity">Quantité initiale</label><input id="product-quantity" name="quantity" type="number" min="0" step="1" value="0" required><span class="field-error">Un stock initial positif sera enregistré comme une opération d’entrée.</span></div>
+    <div class="field"><label for="product-minimum">Seuil minimum *</label><input id="product-minimum" name="minimum" type="number" min="0" step="1" value="0" required></div>
+    <div class="field full"><label for="product-location">Emplacement</label><input id="product-location" name="location" placeholder="Ex. Réserve A" maxlength="120"></div>
+    <div class="unit-create-panel full" id="unit-create-panel" hidden><div class="field"><label for="unit-name">Nom de la nouvelle unité *</label><input id="unit-name" name="newUnitName" maxlength="60" placeholder="Ex. Bidon 5 L"></div><label class="checkbox-field"><input id="unit-decimals" name="newUnitDecimals" type="checkbox" value="1"> Autoriser les quantités décimales</label><button class="secondary-button" type="button" data-action="create-unit">Créer l’unité</button></div>
+  </div><div class="modal-actions"><button type="button" class="secondary-button" data-action="close-modal">Annuler</button><button class="primary-button" type="submit">Créer le produit</button></div></form>
+</template>
+<template data-template="user-modal-body">
+  <form id="user-form"><div class="form-grid">
+    <div class="field full"><label for="user-name">Nom complet *</label><input id="user-name" name="name" required maxlength="120"></div>
+    <div class="field full"><label for="user-email">Adresse e-mail *</label><input id="user-email" name="email" type="email" required maxlength="190"></div>
+    <div class="field"><label for="user-role">Profil *</label><select id="user-role" name="role"><option value="UTILISATEUR">Utilisateur</option><option value="RESPONSABLE">Responsable</option></select></div>
+    <div class="field"><label for="user-service">Service</label><select id="user-service" name="serviceId"><option value="">Aucun service</option>{{{services}}}</select></div>
+    <div class="field full"><label for="user-password">Mot de passe temporaire (12 caractères minimum) *</label><input id="user-password" name="password" type="password" minlength="12" required autocomplete="new-password"></div>
+  </div><div class="modal-actions"><button type="button" class="secondary-button" data-action="close-modal">Annuler</button><button class="primary-button" type="submit">Créer le compte</button></div></form>
+</template>
+<template data-template="service-option">
+  <option value="{{id}}">{{name}}</option>
+</template>
+<template data-template="service-management-item">
+  <li><span>{{name}}</span><button class="text-button destructive-button" type="button" data-action="archive-service" data-id="{{id}}">Retirer</button></li>
+</template>
+<template data-template="cancellation-status">
+  <small class="cancellation-status">Annulée · {{date}} · Mouvement inverse : {{operationId}}</small>
+</template>
+<template data-template="cancel-operation-action">
+  <button class="text-button destructive-button" type="button" data-action="cancel-operation" data-id="{{id}}">Annuler</button>
+</template>
+<template data-template="movement-service-admin">
+  <div class="field service-field"><label for="movement-service">Service concerné</label><select id="movement-service" name="serviceId"><option value="">Aucun service</option>{{{services}}}</select><div class="service-management"><button class="text-button" type="button" data-action="toggle-service-form">Ajouter ou gérer les services</button><div class="service-management-panel" id="service-management-panel" hidden><div class="service-create-panel"><label class="sr-only" for="service-name">Nom du nouveau service</label><input id="service-name" maxlength="100" placeholder="Nom du nouveau service"><button class="secondary-button" type="button" data-action="create-service">Ajouter</button></div><ul class="service-list">{{{serviceItems}}}</ul></div></div></div>
+</template>
+<template data-template="movement-service-user">
+  <div class="field"><label for="movement-service-display">Service concerné *</label><input id="movement-service-display" value="{{service}}" readonly><input type="hidden" name="serviceId" value="{{serviceId}}"></div>
+</template>
+<template data-template="movement-modal-body">
+  <form id="movement-form"><div class="form-grid">
+    <div class="field"><label for="movement-type">Type d’opération *</label><select id="movement-type" name="type">{{{types}}}</select></div>
+    {{{serviceField}}}
+    <div class="field"><label for="movement-date">Date et heure</label><input id="movement-date" type="text" value="{{dateTime}}" readonly><span class="field-error">La date exacte est définie automatiquement à l’enregistrement.</span></div>
+    <div class="field full adjustment-reason-field" hidden><label for="movement-reason">Motif de l’ajustement négatif</label><textarea id="movement-reason" name="reason" rows="2" maxlength="1000"></textarea></div>
+  </div><div id="operation-lines">{{{operationLine}}}</div><button class="secondary-button" type="button" data-action="add-operation-line">{{{addIcon}}} Ajouter un produit</button><div class="modal-actions"><button type="button" class="secondary-button" data-action="close-modal">Annuler</button><button class="primary-button" type="submit">Enregistrer l’opération</button></div></form>
+</template>
+<template data-template="movement-type">
+  <option>{{label}}</option>
+</template>
+<template data-template="signin">
+  <main class="signin-page" data-auth-mode="{{authMode}}">
+    <section class="signin-side"><button class="entry-back" data-action="back-to-entry"><span aria-hidden="true">←</span> Retour à l’accueil</button>{{{brand}}}<div class="signin-message"><p class="eyebrow">Gestion de stock</p><h1>Le suivi clair de chaque mouvement.</h1><p>Centralisez vos produits, vos entrées et les consommations de vos services dans un seul espace.</p></div><div class="signin-footer">Realstak° · Gestion sécurisée des stocks</div></section>
+    <section class="signin-main"><div class="signin-box"><h2>{{title}}</h2><p>{{description}}</p>{{{authNotice}}}{{{form}}}<div class="auth-switch">{{{authSwitch}}}</div></div></section>
+  </main>
+</template>
+<template data-template="setup-form">
+  <div class="demo-box"><strong>Première configuration</strong><p>Créez le compte responsable initial. Cette étape disparaît dès sa création.</p></div>
+  <form id="setup-form"><div class="field"><label for="setup-name">Nom complet</label><input id="setup-name" name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label for="setup-email">Adresse e-mail</label><input id="setup-email" name="email" type="email" autocomplete="email" required maxlength="190"></div><div class="field"><label for="setup-password">Mot de passe (12 caractères minimum)</label><input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="12" required></div><div class="login-error" role="alert">{{error}}</div><button class="primary-button" type="submit">Créer le compte responsable</button></form>
+</template>
+<template data-template="signin-form">
+  <form id="signin-form"><div class="field"><label for="signin-email">Adresse e-mail</label><input id="signin-email" name="email" type="email" value="{{email}}" placeholder="vous@exemple.fr" autocomplete="username" required></div><div class="field"><label for="signin-password">Mot de passe</label><input id="signin-password" name="password" type="password" placeholder="Votre mot de passe" autocomplete="current-password" required></div><div class="login-error" role="alert">{{error}}</div><div class="auth-actions"><button class="primary-button" type="submit">Se connecter</button>{{{switchButton}}}</div></form>
+</template>
+<template data-template="signup-form">
+  <form id="signup-form" class="auth-form" novalidate>
+    <div class="field"><label for="signup-name">Nom complet</label><input id="signup-name" name="name" autocomplete="name" required maxlength="120"><span class="field-error" data-error-for="name" aria-live="polite"></span></div>
+    <div class="field"><label for="signup-email">Adresse e-mail</label><input id="signup-email" name="email" type="email" value="{{email}}" placeholder="vous@exemple.fr" autocomplete="email" required maxlength="190"><span class="field-error" data-error-for="email" aria-live="polite"></span></div>
+    <div class="field"><label for="signup-service">Service</label><select id="signup-service" name="serviceId" required><option value="">Sélectionnez votre service</option>{{{serviceOptions}}}</select><span class="field-error" data-error-for="serviceId" aria-live="polite"></span></div>
+    <div class="field"><label for="signup-password">Mot de passe (12 caractères minimum)</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="12" required><span class="field-error" data-error-for="password" aria-live="polite"></span></div>
+    <div class="field"><label for="signup-confirm-password">Confirmer le mot de passe</label><input id="signup-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required><span class="field-error" data-error-for="confirmPassword" aria-live="polite"></span></div>
+    <div class="login-error" role="alert">{{error}}</div>
+    <div class="auth-actions"><button class="primary-button" type="submit">Créer mon compte</button>{{{switchButton}}}</div>
+  </form>
+</template>
+<template data-template="entry">
+  <main class="entry-page">
+    <header class="entry-nav">{{{brand}}}<button class="primary-button" data-action="enter-app">Entrer dans l’application {{{arrowsIcon}}}</button></header>
+    <section class="entry-hero">
+      <div class="entry-copy">
+        <p class="eyebrow">GESTION DE STOCK · REALSTAK°</p>
+        <h1>Votre stock, clair à chaque mouvement.</h1>
+        <p class="entry-description">Application web professionnelle de gestion de stock pour magasin. Elle enregistre chaque entrée et sortie (date, heure, numéro d'opération, service, quantité) avec un historique complet et traçable. Sécurisée par connexion avec profils administrateur et utilisateur, elle offre une interface moderne, simple et fiable.</p>
+        <div class="entry-actions"><button class="primary-button" data-action="enter-app">Entrer dans l’application {{{arrowsIcon}}}</button><button class="secondary-button" data-action="explore-entry">Découvrir l’expérience</button></div>
+        <div class="entry-highlights"><span>{{productCount}} références suivies</span><span>{{lowStockCount}} alertes de stock</span><span>Historique horodaté</span></div>
+      </div>
+      <div class="entry-aside"><div class="entry-orbit" aria-hidden="true"><div class="entry-orbit-core"></div><span class="orbit-dot orbit-dot-a"></span><span class="orbit-dot orbit-dot-b"></span><span class="orbit-dot orbit-dot-c"></span></div><p>Chaque entrée, chaque sortie, une vue nette sur votre inventaire.</p></div>
+    </section>
+    <section class="soundscape-section entry-soundscape" id="soundscape-section" aria-label="Les trois grands principes de Realstak°">
+      <div class="soundscape-stage">
+        <div class="soundscape-canvas" id="soundscape-canvas" role="img" aria-label="Animation 3D dynamique en arrière-plan des principes Realstak°"><div class="orb-fallback">Chargement de la scène 3D…</div></div>
+        <div class="soundscape-current"><span id="soundscape-current-number">PRINCIPE 01</span><strong id="soundscape-current-name">Traçabilité totale</strong><span>REALSTAK°</span></div>
+      </div>
+      <div class="soundscape-content">
+        <div class="soundscape-intro"><p class="eyebrow">DÉCOUVRIR L’EXPÉRIENCE</p><h2>Les grands principes</h2><p>Une gestion de stock professionnelle, structurée autour de la traçabilité, du contrôle des accès et de la fiabilité.</p></div>
+        <div class="soundscape-stories">
+          <article class="soundscape-chapter is-active" data-soundscape="traceability"><p class="soundscape-kicker">PRINCIPE 01</p><h3>Traçabilité totale</h3><p>Chaque entrée et sortie est enregistrée (date, heure, numéro d'opération, service, quantité) et conservée dans l'historique.</p></article>
+          <article class="soundscape-chapter" data-soundscape="security"><p class="soundscape-kicker">PRINCIPE 02</p><h3>Sécurité et contrôle des accès</h3><p>Connexion sécurisée, avec un profil administrateur et un profil utilisateur aux privilèges distincts.</p></article>
+          <article class="soundscape-chapter" data-soundscape="reliability"><p class="soundscape-kicker">PRINCIPE 03</p><h3>Fiabilité et simplicité</h3><p>Une interface moderne et intuitive, avec une gestion claire des erreurs et des quantités toujours exactes, liquides compris.</p></article>
+        </div>
+      </div>
+    </section>
+    <footer class="entry-footer"><span>Realstak° · Gestion de stock pour vos services</span><button class="text-button" data-action="enter-app">Accéder à mon espace →</button></footer>
+  </main>
+</template>
+<template data-template="art-fallback">
+  <div class="art-fallback">Le moteur visuel n’est pas disponible. Vérifiez votre connexion, puis rechargez la page.</div>
+</template>
+<template data-template="orb-fallback">
+  <div class="orb-fallback">La scène 3D nécessite Three.js et GSAP. Vérifiez la connexion Internet puis rechargez cette page.</div>
+</template>
+<template data-template="webgl-fallback">
+  <div class="orb-fallback">WebGL n’est pas disponible dans ce navigateur.</div>
+</template>
